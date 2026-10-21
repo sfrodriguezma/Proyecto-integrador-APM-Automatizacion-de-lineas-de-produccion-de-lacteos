@@ -43,6 +43,27 @@ Instrumentación que mide y acciona el proceso (por ejemplo, temperatura de past
 - **Sube:** mediciones de las variables críticas y estados de válvulas, bombas y motores.
 - **Baja:** órdenes a válvulas, bombas y variadores.
 
+**Instrumentación por tipo** (capa 7 de la línea de quesos):
+
+| Tipo | Cant. | Qué hace | IDs |
+|---|---|---|---|
+| Sensores de temperatura | 3 | Temperatura de leche, de tratamiento térmico y de la cámara de maduración | Q-SEN-001, 002, 011 |
+| Registrador o temporizador | 1 | Duración de operaciones y etapas | Q-SEN-003 |
+| Medidor de pH | 1 | pH de leche, mezcla o cuajada | Q-SEN-004 |
+| Verificación de corte | 1 | Tamaño de corte de la cuajada (mm) | Q-SEN-005 |
+| Sensor de velocidad | 1 | Velocidad de agitación (rpm) | Q-SEN-006 |
+| Pesaje y medición de masa o flujo | 3 | Masa de cuajada y producto, suero separado, verificación de empaque | Q-SEN-007, 008, 012 |
+| Sensor de presión | 1 | Presión de prensado | Q-SEN-009 |
+| Sensor de humedad relativa | 1 | Humedad de la cámara de maduración | Q-SEN-010 |
+| **Total de sensores** | **12** | | |
+| Actuadores de flujo (válvulas y bombas) | 3 | Alimentar leche, transferir producto, evacuar suero | Q-ACT-001, 002, 008 |
+| Actuadores de dosificación | 3 | Cultivos, coagulante y sal | Q-ACT-004, 005, 009 |
+| Accionamientos mecánicos | 5 | Corte, agitación, prensa, estirado, máquina de empaque | Q-ACT-006, 007, 010, 011, 015 |
+| Regulación térmica y ambiental | 4 | Calentamiento, temperatura y humedad de cámara, enfriamiento | Q-ACT-003, 012, 013, 014 |
+| **Total de actuadores** | **15** | | |
+
+El conteo por tipo se deriva de las tablas de sensores y actuadores de la capa 7; la propuesta es de modelamiento, no un inventario verificado de la planta.
+
 ### N2 · Control
 Control lógico-secuencial por unidad, con los parámetros de cada receta (temperaturas de coagulación y cocción, tiempos, presiones).
 - **Sube:** estado de equipos y de la secuencia; variables de proceso.
