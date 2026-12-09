@@ -1,0 +1,1287 @@
+[
+    {
+        "id": "4fe6c4fe3d437545",
+        "type": "tab",
+        "label": "Prueba comunicacion ABB",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "519794872887cdcf",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "unal/apm2026-2/abb/ready",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 200,
+        "wires": [
+            [
+                "7dcddb30808d0a8b"
+            ]
+        ]
+    },
+    {
+        "id": "7dcddb30808d0a8b",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "e97544a96f693e8c",
+        "type": "comment",
+        "z": "4fe6c4fe3d437545",
+        "name": "ABB1",
+        "info": "",
+        "x": 310,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "e19c6ed303b8326e",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "unal/apm2026-2/abb/busy",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 300,
+        "wires": [
+            [
+                "3568050b61fa85c3"
+            ]
+        ]
+    },
+    {
+        "id": "3568050b61fa85c3",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 7",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "b29ccfda8e366cb1",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "unal/apm2026-2/abb/cycles",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 240,
+        "y": 420,
+        "wires": [
+            [
+                "a1fa575ca8160d65"
+            ]
+        ]
+    },
+    {
+        "id": "a1fa575ca8160d65",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 8",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "9937f857848cdecf",
+        "type": "mqtt out",
+        "z": "4fe6c4fe3d437545",
+        "name": "cmdRun",
+        "topic": "unal/apm2026-2/abb/command",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "30010c3ff5677e44",
+        "x": 800,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "3e9f6d981aaab55c",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 150,
+        "y": 560,
+        "wires": [
+            [
+                "9937f857848cdecf",
+                "1b0ebd050b224c3b"
+            ]
+        ]
+    },
+    {
+        "id": "1b0ebd050b224c3b",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 9",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "17129ccac1e77299",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "0",
+        "payloadType": "num",
+        "x": 150,
+        "y": 680,
+        "wires": [
+            [
+                "9937f857848cdecf",
+                "69fe64b762ec05b1"
+            ]
+        ]
+    },
+    {
+        "id": "69fe64b762ec05b1",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 10",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "1637820bbd8d5787",
+        "type": "mqtt out",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "MOTOR_START_T2",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "30010c3ff5677e44",
+        "x": 590,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "098c245fa930f8a5",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 210,
+        "y": 820,
+        "wires": [
+            [
+                "1637820bbd8d5787",
+                "157f4f1f764e923b"
+            ]
+        ]
+    },
+    {
+        "id": "157f4f1f764e923b",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 11",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "630bb081aa9d4608",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 210,
+        "y": 940,
+        "wires": [
+            [
+                "d8d798ba56cd1988",
+                "c5e969e5dc94ec1b"
+            ]
+        ]
+    },
+    {
+        "id": "d8d798ba56cd1988",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 12",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "c5e969e5dc94ec1b",
+        "type": "mqtt out",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "MOTOR_STOP_T2",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "30010c3ff5677e44",
+        "x": 590,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "063d5752958f07e4",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 190,
+        "y": 860,
+        "wires": [
+            [
+                "157f4f1f764e923b",
+                "1637820bbd8d5787"
+            ]
+        ]
+    },
+    {
+        "id": "8fc257d604396144",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 210,
+        "y": 980,
+        "wires": [
+            [
+                "d8d798ba56cd1988",
+                "c5e969e5dc94ec1b"
+            ]
+        ]
+    },
+    {
+        "id": "3bcea09b8ec66776",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 13",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "a97af32740fc8016",
+        "type": "comment",
+        "z": "4fe6c4fe3d437545",
+        "name": "NX-PLC",
+        "info": "",
+        "x": 380,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "b659ac9495254a77",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "START_MOTOR_SIGNAL_T2",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 260,
+        "y": 1220,
+        "wires": [
+            [
+                "3bcea09b8ec66776"
+            ]
+        ]
+    },
+    {
+        "id": "8d01a100fb1ad3df",
+        "type": "comment",
+        "z": "4fe6c4fe3d437545",
+        "name": "NX-PLC2",
+        "info": "",
+        "x": 1320,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "5a4eb625088623da",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 1270,
+        "y": 580,
+        "wires": [
+            [
+                "b49eea28e06d0c9f",
+                "94ec7b9a2506251f"
+            ]
+        ]
+    },
+    {
+        "id": "b49eea28e06d0c9f",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 19",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1620,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "94ec7b9a2506251f",
+        "type": "mqtt out",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "RESET",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "30010c3ff5677e44",
+        "x": 1620,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "cdc3fe1f80c3b0bf",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 1270,
+        "y": 620,
+        "wires": [
+            [
+                "b49eea28e06d0c9f",
+                "94ec7b9a2506251f"
+            ]
+        ]
+    },
+    {
+        "id": "378cb473539c1a7e",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 1250,
+        "y": 820,
+        "wires": [
+            [
+                "d94c311b5929fa3e",
+                "6cafaf6e1fe55995"
+            ]
+        ]
+    },
+    {
+        "id": "d94c311b5929fa3e",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 20",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1600,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "6cafaf6e1fe55995",
+        "type": "mqtt out",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "START",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "30010c3ff5677e44",
+        "x": 1590,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "57f5e94ea25f4ab7",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 1250,
+        "y": 860,
+        "wires": [
+            [
+                "d94c311b5929fa3e",
+                "6cafaf6e1fe55995"
+            ]
+        ]
+    },
+    {
+        "id": "1255f6118f6f9874",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 1230,
+        "y": 1060,
+        "wires": [
+            [
+                "f05a58513e897eec",
+                "41f17903a77629db"
+            ]
+        ]
+    },
+    {
+        "id": "f05a58513e897eec",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 21",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1580,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "41f17903a77629db",
+        "type": "mqtt out",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "STOP",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "30010c3ff5677e44",
+        "x": 1610,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "7dafef0ec6aaccbd",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 1230,
+        "y": 1100,
+        "wires": [
+            [
+                "f05a58513e897eec",
+                "41f17903a77629db"
+            ]
+        ]
+    },
+    {
+        "id": "aa24ebe8195f71a4",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "M2_banda2",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1870,
+        "y": 260,
+        "wires": [
+            [
+                "b4cddd879f3b24df"
+            ]
+        ]
+    },
+    {
+        "id": "b4cddd879f3b24df",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 16",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2420,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "150102b54c2c92b8",
+        "type": "inject",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "20",
+        "payloadType": "num",
+        "x": 1250,
+        "y": 240,
+        "wires": [
+            [
+                "1a6911278e91a4d6",
+                "a7ccb11dc8b8543c"
+            ]
+        ]
+    },
+    {
+        "id": "1a6911278e91a4d6",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 18",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1600,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "a7ccb11dc8b8543c",
+        "type": "mqtt out",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "CONT_S2.PRE",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "30010c3ff5677e44",
+        "x": 1620,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "21d01e88c2881e4a",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "M1_banda1",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1870,
+        "y": 180,
+        "wires": [
+            [
+                "ba6469c9cec495b3"
+            ]
+        ]
+    },
+    {
+        "id": "ba6469c9cec495b3",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 17",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "04bf4106cf01732c",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "M3_banda3",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1870,
+        "y": 360,
+        "wires": [
+            [
+                "8f92038034aa1ab4"
+            ]
+        ]
+    },
+    {
+        "id": "8f92038034aa1ab4",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 22",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "77581ded48be57c4",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "PIST_extender",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1880,
+        "y": 460,
+        "wires": [
+            [
+                "b4a4c164931d651b"
+            ]
+        ]
+    },
+    {
+        "id": "b4a4c164931d651b",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 24",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "eddcf66f2c04a786",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "ESTADO",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1860,
+        "y": 640,
+        "wires": [
+            [
+                "dd07eca574753697"
+            ]
+        ]
+    },
+    {
+        "id": "dd07eca574753697",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 23",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2420,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "f4b1be96c1dac7ab",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "ESTADO_B",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1870,
+        "y": 740,
+        "wires": [
+            [
+                "7f69735073a05083"
+            ]
+        ]
+    },
+    {
+        "id": "7f69735073a05083",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 25",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "3ed40abdee9b76a4",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "MARCHA",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1860,
+        "y": 820,
+        "wires": [
+            [
+                "89e7d96bb1454aa0"
+            ]
+        ]
+    },
+    {
+        "id": "89e7d96bb1454aa0",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 26",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "97febedb06157456",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "CAJAS_LLENAS.ACC",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1900,
+        "y": 940,
+        "wires": [
+            [
+                "4137335d26abc0b0"
+            ]
+        ]
+    },
+    {
+        "id": "4137335d26abc0b0",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 27",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2420,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "322440ce1e8951c1",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "CONT_S2.ACC",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1880,
+        "y": 1040,
+        "wires": [
+            [
+                "f0fe707452ea7a8d"
+            ]
+        ]
+    },
+    {
+        "id": "f0fe707452ea7a8d",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 28",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "751d9958fffa7124",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "FALLA",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1870,
+        "y": 1200,
+        "wires": [
+            [
+                "cb25c05fe94f01d1"
+            ]
+        ]
+    },
+    {
+        "id": "cb25c05fe94f01d1",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 29",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "4e42d1854bb8b0d1",
+        "type": "mqtt in",
+        "z": "4fe6c4fe3d437545",
+        "name": "",
+        "topic": "FALLA_COD",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "30010c3ff5677e44",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1890,
+        "y": 1280,
+        "wires": [
+            [
+                "647c3dc630a27bd7"
+            ]
+        ]
+    },
+    {
+        "id": "647c3dc630a27bd7",
+        "type": "debug",
+        "z": "4fe6c4fe3d437545",
+        "name": "debug 30",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "30010c3ff5677e44",
+        "type": "mqtt-broker",
+        "name": "integra flux MQTT",
+        "broker": "mqtt-dashboard.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
