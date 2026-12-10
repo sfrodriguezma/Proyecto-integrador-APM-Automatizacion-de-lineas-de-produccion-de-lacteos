@@ -1,11 +1,5 @@
 # RAPID y variables Node-RED
 
-**Estado:** descrito. Falta subir el código final y confirmar los tipos de dato.
-
-## Información visible en la presentación
-
-En la captura se distinguen `cmdRun`, `robotBusy`, `robotReady` y `cycleCount`. Además se usa `nCajas`.
-
 ## Desarrollo técnico
 
 El programa está en el módulo `Module1`, tarea `T_ROB1` del controlador `Controlador_PalletQ`, con la herramienta `TCP_Gripper_Quesos`. El punto de entrada es `main`.
@@ -73,23 +67,3 @@ Son variables persistentes (PERS). Los nombres no se cambian porque Node-RED los
 ### Punto de entrada
 
 El punto de entrada debe ser `main`. Si queda en `Path_10`, el robot se mueve solo al dar Play sin esperar a Node-RED. Esto se vio en las pruebas y se corrigió.
-
-Captura del árbol de rutinas: `Evidencias/arbol_rapid.png` (por subir).
-
-## Evidencias requeridas
-
-Archivo RAPID original y tabla de variables confirmada.
-
-> **Subir:**
-> - `RAPID/Module1.mod`: el módulo final.
-> - `RAPID/EIO.cfg`: configuración de señales del controlador.
-> - `Evidencias/arbol_rapid.png`: árbol de *Trayectorias y puntos* con `main (punto de entrada)`.
-
-## Registro de validación
-
-| Prueba o revisión | Condición inicial | Resultado esperado | Resultado observado | Evidencia | Estado |
-|---|---|---|---|---|---|
-| Arranque sin orden | IoT Gateway apagado, entrada en `main` | Robot quieto con `do_Ready = 1` | Quedó quieto tras corregir el punto de entrada | Video de simulación (por subir) | Observado por el equipo |
-| STOP en el aire y START | Robot en pleno movimiento | Se detiene y sigue sin perder `nCajas` | Funcionó en las pruebas del equipo | Pendiente de grabar | Observado por el equipo |
-| Fin del ciclo | Pallet casi lleno | Termina al colocar 12 cajas | Sin registro | Pendiente | No verificado |
-| Tipos de variables | Código final cargado | Coinciden con la tabla | Sin registro | `RAPID/Module1.mod` (por subir) | No verificado |
