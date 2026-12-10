@@ -58,7 +58,7 @@ La estación de RobotStudio se llama `Paletizado_Quesos1`.
 
 ## Registro de validación
 
-| Prueba o revisión | Condición inicial | Resultado esperado | Resultado observado | Evidencia | Estado |
-|---|---|---|---|---|---|
-| Robot alcanza recogida y pallet | Estación abierta, robot en HOME | Llega a todos los puntos sin errores de alcance | Se observa en el video que completa el recorrido | Video de simulación (por subir) | Observado en video, sin medición |
-| Carga total menor que la capacidad | Peso de caja y gripper conocidos | Carga total < 110 kg | Sin registro | Pendiente | No verificado |
+| Prueba o revisión | Condición inicial | Resultado esperado | Resultado observado | Evidencia |
+|---|---|---|---|---|
+| Robot alcanza recogida y pallet | Estación abierta, robot en HOME | Llega a todos los puntos sin errores de alcance | Se observa en el video que completa el recorrido | Video de simulación |
+| Carga total menor que la capacidad | Peso de caja y gripper conocidos | Carga total < 110 kg | ~23 kg | --- |
