@@ -1,10 +1,9 @@
 # Diseño y selección de la celda
 
-## Información visible en la presentación
-
-Robot ABB IRB 460: capacidad de carga 110 kg y alcance 2,4 m. 
-Gripper de vacío: capacidad de carga 20 kg y 0,84 m de longitud.
 ## Desarrollo técnico
+
+Robot ABB IRB 460: capacidad de carga 110 kg y alcance 2,4 m.\\
+Gripper de vacío: capacidad de carga 20 kg y 0,84 m de longitud.
 
 ### Qué hace la celda
 
