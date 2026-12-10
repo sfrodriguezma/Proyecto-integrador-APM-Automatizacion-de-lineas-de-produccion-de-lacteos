@@ -1,0 +1,819 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>VSM línea de quesos — antes y después</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1f2328;background:#fff;margin:0}
+.wrap{max-width:1012px;margin:32px auto;padding:0 24px;line-height:1.5;font-size:15px}
+h1{font-size:2em;border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h2{font-size:1.5em;border-bottom:1px solid #d1d9e0;padding-bottom:.3em;margin-top:40px} h3{font-size:1.15em;margin:24px 0 6px}
+table{border-collapse:collapse;margin:12px 0;font-size:14px;display:block;overflow:auto} th,td{border:1px solid #d1d9e0;padding:6px 12px} th{background:#f6f8fa;font-weight:600} tr:nth-child(2n) td{background:#f6f8fa}
+.scroll{overflow-x:auto;border:1px solid #d1d9e0;border-radius:6px;padding:8px;background:#fff}
+.muted{color:#59636e;font-size:13px;margin:4px 0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+code{background:#eff1f3;padding:.2em .4em;border-radius:6px;font-size:85%}
+.legend span{display:inline-block;margin-right:18px;font-size:13px}
+</style></head><body><div class="wrap">
+<h1>VSM línea de quesos — antes y después</h1>
+<blockquote><p>Proyecto Integraflux · APM 2026-2. Tiempos por lote, tomados de las tarjetas VSM del documento <i>Panorama General</i>. Lo único que cambia entre los dos estados es el empaque: 3 empacadoras dedicadas (600 / 720 / 450 un/h, encajonado manual) → 1 empacadora compartida (20 quesos cada 35 s ≈ 2.057 un/h, encajonado con bandas).</p></blockquote>
+<h2>Resumen</h2>
+<table><thead><tr><th>Queso</th><th>Empaque por lote (antes → después)</th><th>Lead time antes</th><th>Lead time después</th><th>Cambio</th><th>Tiempo de proceso antes → después</th></tr></thead><tbody><tr><td>Campesino</td><td>216 min → <b>63 min</b> (-71 %)</td><td>104,2 h (4,34 d)</td><td><b>101,6 h</b> (4,23 d)</td><td>−2,5 h</td><td>7,8 h → 312 min</td></tr><tr><td>Mozzarella</td><td>165 min → <b>57,8 min</b> (-65 %)</td><td>92,6 h (3,86 d)</td><td><b>90,8 h</b> (3,78 d)</td><td>−1,8 h</td><td>7,9 h → 6,1 h</td></tr><tr><td>Sopó</td><td>333,3 min → <b>72,9 min</b> (-78 %)</td><td>3.793,5 h (158,06 d)</td><td><b>3.789,2 h</b> (157,88 d)</td><td>−4,3 h</td><td>13,1 h → 8,8 h</td></tr></tbody></table>
+<p class="legend"><span>▭ Proceso (C/T, C/O, disponibilidad)</span><span>△ Inventario o espera</span><span>⇢ Empuje (push)</span><span style="color:#0969da">■ Etapa que cambia</span></p>
+<p class="muted">Lead time = suma de esperas e inventarios (línea superior) y tiempos de proceso (línea inferior). Las tinas, la prensa y el resto de equipos no cambian. Datos de C/O y disponibilidad: modelo de Plant Simulation.</p>
+<h2>VSM 1 — Estado actual (3 empacadoras dedicadas)</h2>
+<p class="muted">Flujo de información</p>
+<div class="scroll"><svg viewBox="0 0 900 110" width="900" height="110" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ai" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8250df"/></marker></defs>
+<rect x="20" y="10" width="170" height="44" fill="#fbefff" stroke="#8250df"/><text x="105" y="30" text-anchor="middle" font-size="11" font-weight="600">Ganaderos</text><text x="105" y="45" text-anchor="middle" font-size="10">pedido diario de leche</text>
+<rect x="360" y="10" width="190" height="44" fill="#fbefff" stroke="#8250df"/><text x="455" y="30" text-anchor="middle" font-size="11" font-weight="600">Planeación de producción</text><text x="455" y="45" text-anchor="middle" font-size="10">7 lotes/día (3 C · 2 M · 2 S)</text>
+<rect x="710" y="10" width="170" height="44" fill="#fbefff" stroke="#8250df"/><text x="795" y="30" text-anchor="middle" font-size="11" font-weight="600">Clientes</text><text x="795" y="45" text-anchor="middle" font-size="10">pedidos / pronóstico</text>
+<line x1="708" y1="32" x2="553" y2="32" stroke="#8250df" stroke-width="1.5" marker-end="url(#ai)"/>
+<line x1="358" y1="32" x2="193" y2="32" stroke="#8250df" stroke-width="1.5" marker-end="url(#ai)"/>
+<rect x="330" y="66" width="250" height="36" fill="#f6f8fa" stroke="#57606a"/><text x="455" y="82" text-anchor="middle" font-size="10.5" font-weight="600">Controlador local (nivel 2)</text><text x="455" y="96" text-anchor="middle" font-size="9.5">órdenes manuales a cada estación</text>
+<line x1="455" y1="56" x2="455" y2="64" stroke="#8250df" stroke-width="1.5" marker-end="url(#ai)"/>
+</svg></div>
+<h3>Campesino</h3><div class="scroll"><svg viewBox="0 0 1644 300" width="1644" height="300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker></defs>
+<g><polygon points="20,70 50,50 80,70 110,50 110,130 20,130" fill="#f6f8fa" stroke="#57606a"/><text x="65" y="100" text-anchor="middle" font-size="11">Ganaderos</text><text x="65" y="114" text-anchor="middle" font-size="10" fill="#57606a">leche cruda</text></g>
+<line x1="112" y1="95" x2="146" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<polygon points="185.0,58 163.0,96 207.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="185.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="185.0" y="112" text-anchor="middle" font-size="10">Silo de leche</text>
+<text x="185.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="150" y1="232" x2="220" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="185.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="150" y1="232" x2="150" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="220" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="223" y1="75" x2="243" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="246" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="305.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Pasteurización</text>
+<rect x="246" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="252" y="103" font-size="10">C/T: <tspan font-weight="600">54 min</tspan></text>
+<text x="252" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="252" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="246" y1="262" x2="364" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="305.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">54 min</text>
+<line x1="246" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="364" y1="262" x2="390" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="367" y1="75" x2="387" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="390" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="449.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Inoculación</text>
+<rect x="390" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="396" y="103" font-size="10">C/T: <tspan font-weight="600">30 min</tspan></text>
+<text x="396" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="396" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<line x1="390" y1="262" x2="508" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="449.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">30 min</text>
+<line x1="390" y1="232" x2="390" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="508" y1="262" x2="534" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="511" y1="75" x2="531" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="534" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="593.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Tina (cuajado)</text>
+<rect x="534" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="540" y="103" font-size="10">C/T: <tspan font-weight="600">90 min</tspan></text>
+<text x="540" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="540" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<text x="540" y="145" font-size="9.5" fill="#24292f">Equipos: 3 tinas</text>
+<line x1="534" y1="262" x2="652" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="593.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">90 min</text>
+<line x1="534" y1="232" x2="534" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="652" y1="262" x2="678" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="655" y1="75" x2="675" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="713.0,58 691.0,96 735.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="713.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="713.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="713.0" y="125" text-anchor="middle" font-size="10" font-weight="600">10 min</text>
+<line x1="678" y1="232" x2="748" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="713.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">10 min</text>
+<line x1="678" y1="232" x2="678" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="748" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="751" y1="75" x2="771" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="774" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="833.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Salado en masa</text>
+<rect x="774" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="780" y="103" font-size="10">C/T: <tspan font-weight="600">15 min</tspan></text>
+<text x="780" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="780" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="774" y1="262" x2="892" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="833.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">15 min</text>
+<line x1="774" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="892" y1="262" x2="918" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="895" y1="75" x2="915" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="953.0,58 931.0,96 975.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="953.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="953.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="953.0" y="125" text-anchor="middle" font-size="10" font-weight="600">15 min</text>
+<line x1="918" y1="232" x2="988" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="953.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">15 min</text>
+<line x1="918" y1="232" x2="918" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="988" y1="232" x2="1014" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="991" y1="75" x2="1011" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1014" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1073.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Moldeo y prensado</text>
+<rect x="1014" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1020" y="103" font-size="10">C/T: <tspan font-weight="600">60 min</tspan></text>
+<text x="1020" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="1020" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<text x="1020" y="145" font-size="9.5" fill="#24292f">Uso: compartido</text>
+<line x1="1014" y1="262" x2="1132" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1073.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">60 min</text>
+<line x1="1014" y1="232" x2="1014" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1132" y1="262" x2="1158" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1135" y1="75" x2="1155" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1193.0,58 1171.0,96 1215.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1193.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1193.0" y="112" text-anchor="middle" font-size="10">Enfriamiento</text>
+<text x="1193.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="1158" y1="232" x2="1228" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1193.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="1158" y1="232" x2="1158" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1228" y1="232" x2="1254" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1231" y1="75" x2="1251" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1254" y="55" width="118" height="34" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1313.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Empaque</text>
+<rect x="1254" y="89" width="118" height="76" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1260" y="103" font-size="10">C/T: <tspan font-weight="600">216 min</tspan></text>
+<text x="1260" y="117" font-size="9.5" fill="#24292f">C/O: 0 (dedicada)</text>
+<text x="1260" y="131" font-size="9.5" fill="#24292f">Disp.: 88 %</text>
+<text x="1260" y="145" font-size="9.5" fill="#24292f">Velocidad: 600 un/h</text>
+<text x="1260" y="159" font-size="9.5" fill="#24292f">Personas: 3 (manual)</text>
+<line x1="1254" y1="262" x2="1372" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1313.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">216 min</text>
+<line x1="1254" y1="232" x2="1254" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1372" y1="262" x2="1398" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1375" y1="75" x2="1395" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1433.0,58 1411.0,96 1455.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1433.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1433.0" y="112" text-anchor="middle" font-size="10">Retención PT</text>
+<text x="1433.0" y="125" text-anchor="middle" font-size="10" font-weight="600">3 d</text>
+<line x1="1398" y1="232" x2="1468" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1433.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">3 d</text>
+<line x1="1398" y1="232" x2="1398" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1471" y1="95" x2="1500" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<g><polygon points="1504,70 1534,50 1564,70 1594,50 1594,130 1504,130" fill="#f6f8fa" stroke="#57606a"/><text x="1549" y="100" text-anchor="middle" font-size="11">Clientes</text><text x="1549" y="114" text-anchor="middle" font-size="10" fill="#57606a">distribución</text></g>
+<text x="20" y="232" font-size="10" fill="#9a6700">Espera</text><text x="20" y="266" font-size="10" fill="#1a7f37">Proceso</text>
+<rect x="1502" y="212" width="132" height="66" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1508" y="230" font-size="10">Lead time: <tspan font-weight="700">104,2 h</tspan></text>
+<text x="1508" y="246" font-size="10">= 4,34 d</text>
+<text x="1508" y="262" font-size="10">Proceso: <tspan font-weight="700">7,8 h</tspan></text>
+<text x="1508" y="276" font-size="10">% proceso: 7,44 %</text>
+</svg></div>
+<h3>Mozzarella</h3><div class="scroll"><svg viewBox="0 0 1548 300" width="1548" height="300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker></defs>
+<g><polygon points="20,70 50,50 80,70 110,50 110,130 20,130" fill="#f6f8fa" stroke="#57606a"/><text x="65" y="100" text-anchor="middle" font-size="11">Ganaderos</text><text x="65" y="114" text-anchor="middle" font-size="10" fill="#57606a">leche cruda</text></g>
+<line x1="112" y1="95" x2="146" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<polygon points="185.0,58 163.0,96 207.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="185.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="185.0" y="112" text-anchor="middle" font-size="10">Silo de leche</text>
+<text x="185.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="150" y1="232" x2="220" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="185.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="150" y1="232" x2="150" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="220" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="223" y1="75" x2="243" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="246" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="305.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Pasteurización</text>
+<rect x="246" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="252" y="103" font-size="10">C/T: <tspan font-weight="600">54 min</tspan></text>
+<text x="252" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="252" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="246" y1="262" x2="364" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="305.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">54 min</text>
+<line x1="246" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="364" y1="262" x2="390" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="367" y1="75" x2="387" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="390" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="449.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Inoculación</text>
+<rect x="390" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="396" y="103" font-size="10">C/T: <tspan font-weight="600">30 min</tspan></text>
+<text x="396" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="396" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<line x1="390" y1="262" x2="508" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="449.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">30 min</text>
+<line x1="390" y1="232" x2="390" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="508" y1="262" x2="534" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="511" y1="75" x2="531" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="534" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="593.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Tina (cuajado)</text>
+<rect x="534" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="540" y="103" font-size="10">C/T: <tspan font-weight="600">90 min</tspan></text>
+<text x="540" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="540" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<text x="540" y="145" font-size="9.5" fill="#24292f">Equipos: 3 tinas</text>
+<line x1="534" y1="262" x2="652" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="593.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">90 min</text>
+<line x1="534" y1="232" x2="534" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="652" y1="262" x2="678" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="655" y1="75" x2="675" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="713.0,58 691.0,96 735.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="713.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="713.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="713.0" y="125" text-anchor="middle" font-size="10" font-weight="600">10 min</text>
+<line x1="678" y1="232" x2="748" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="713.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">10 min</text>
+<line x1="678" y1="232" x2="678" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="748" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="751" y1="75" x2="771" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="774" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="833.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Estirado / hilado</text>
+<rect x="774" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="780" y="103" font-size="10">C/T: <tspan font-weight="600">60 min</tspan></text>
+<text x="780" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="780" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="774" y1="262" x2="892" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="833.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">60 min</text>
+<line x1="774" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="892" y1="262" x2="918" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="895" y1="75" x2="915" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="918" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="977.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Enfriamiento</text>
+<rect x="918" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="924" y="103" font-size="10">C/T: <tspan font-weight="600">75 min</tspan></text>
+<text x="924" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="924" y="131" font-size="9.5" fill="#24292f">Disp.: 94 %</text>
+<line x1="918" y1="262" x2="1036" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="977.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">75 min</text>
+<line x1="918" y1="232" x2="918" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1036" y1="262" x2="1062" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1039" y1="75" x2="1059" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1097.0,58 1075.0,96 1119.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1097.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1097.0" y="112" text-anchor="middle" font-size="10">Reposo</text>
+<text x="1097.0" y="125" text-anchor="middle" font-size="10" font-weight="600">30 min</text>
+<line x1="1062" y1="232" x2="1132" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1097.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">30 min</text>
+<line x1="1062" y1="232" x2="1062" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1132" y1="232" x2="1158" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1135" y1="75" x2="1155" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1158" y="55" width="118" height="34" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1217.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Empaque</text>
+<rect x="1158" y="89" width="118" height="76" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1164" y="103" font-size="10">C/T: <tspan font-weight="600">165 min</tspan></text>
+<text x="1164" y="117" font-size="9.5" fill="#24292f">C/O: 0 (dedicada)</text>
+<text x="1164" y="131" font-size="9.5" fill="#24292f">Disp.: 88 %</text>
+<text x="1164" y="145" font-size="9.5" fill="#24292f">Velocidad: 720 un/h</text>
+<text x="1164" y="159" font-size="9.5" fill="#24292f">Personas: 3 (manual)</text>
+<line x1="1158" y1="262" x2="1276" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1217.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">165 min</text>
+<line x1="1158" y1="232" x2="1158" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1276" y1="262" x2="1302" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1279" y1="75" x2="1299" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1337.0,58 1315.0,96 1359.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1337.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1337.0" y="112" text-anchor="middle" font-size="10">Retención PT</text>
+<text x="1337.0" y="125" text-anchor="middle" font-size="10" font-weight="600">3 d</text>
+<line x1="1302" y1="232" x2="1372" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1337.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">3 d</text>
+<line x1="1302" y1="232" x2="1302" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1375" y1="95" x2="1404" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<g><polygon points="1408,70 1438,50 1468,70 1498,50 1498,130 1408,130" fill="#f6f8fa" stroke="#57606a"/><text x="1453" y="100" text-anchor="middle" font-size="11">Clientes</text><text x="1453" y="114" text-anchor="middle" font-size="10" fill="#57606a">distribución</text></g>
+<text x="20" y="232" font-size="10" fill="#9a6700">Espera</text><text x="20" y="266" font-size="10" fill="#1a7f37">Proceso</text>
+<rect x="1406" y="212" width="132" height="66" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1412" y="230" font-size="10">Lead time: <tspan font-weight="700">92,6 h</tspan></text>
+<text x="1412" y="246" font-size="10">= 3,86 d</text>
+<text x="1412" y="262" font-size="10">Proceso: <tspan font-weight="700">7,9 h</tspan></text>
+<text x="1412" y="276" font-size="10">% proceso: 8,53 %</text>
+</svg></div>
+<h3>Sopó</h3><div class="scroll"><svg viewBox="0 0 1836 300" width="1836" height="300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker></defs>
+<g><polygon points="20,70 50,50 80,70 110,50 110,130 20,130" fill="#f6f8fa" stroke="#57606a"/><text x="65" y="100" text-anchor="middle" font-size="11">Ganaderos</text><text x="65" y="114" text-anchor="middle" font-size="10" fill="#57606a">leche cruda</text></g>
+<line x1="112" y1="95" x2="146" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<polygon points="185.0,58 163.0,96 207.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="185.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="185.0" y="112" text-anchor="middle" font-size="10">Silo de leche</text>
+<text x="185.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="150" y1="232" x2="220" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="185.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="150" y1="232" x2="150" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="220" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="223" y1="75" x2="243" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="246" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="305.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Pasteurización</text>
+<rect x="246" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="252" y="103" font-size="10">C/T: <tspan font-weight="600">54 min</tspan></text>
+<text x="252" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="252" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="246" y1="262" x2="364" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="305.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">54 min</text>
+<line x1="246" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="364" y1="262" x2="390" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="367" y1="75" x2="387" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="390" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="449.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Inoculación</text>
+<rect x="390" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="396" y="103" font-size="10">C/T: <tspan font-weight="600">30 min</tspan></text>
+<text x="396" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="396" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<line x1="390" y1="262" x2="508" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="449.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">30 min</text>
+<line x1="390" y1="232" x2="390" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="508" y1="262" x2="534" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="511" y1="75" x2="531" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="534" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="593.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Tina (cuajado)</text>
+<rect x="534" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="540" y="103" font-size="10">C/T: <tspan font-weight="600">120 min</tspan></text>
+<text x="540" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="540" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<text x="540" y="145" font-size="9.5" fill="#24292f">Equipos: 3 tinas</text>
+<line x1="534" y1="262" x2="652" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="593.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">120 min</text>
+<line x1="534" y1="232" x2="534" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="652" y1="262" x2="678" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="655" y1="75" x2="675" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="713.0,58 691.0,96 735.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="713.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="713.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="713.0" y="125" text-anchor="middle" font-size="10" font-weight="600">10 min</text>
+<line x1="678" y1="232" x2="748" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="713.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">10 min</text>
+<line x1="678" y1="232" x2="678" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="748" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="751" y1="75" x2="771" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="774" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="833.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Moldeo y prensado</text>
+<rect x="774" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="780" y="103" font-size="10">C/T: <tspan font-weight="600">100 min</tspan></text>
+<text x="780" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="780" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<text x="780" y="145" font-size="9.5" fill="#24292f">Uso: compartido</text>
+<line x1="774" y1="262" x2="892" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="833.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">100 min</text>
+<line x1="774" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="892" y1="262" x2="918" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="895" y1="75" x2="915" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="953.0,58 931.0,96 975.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="953.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="953.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="953.0" y="125" text-anchor="middle" font-size="10" font-weight="600">15 min</text>
+<line x1="918" y1="232" x2="988" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="953.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">15 min</text>
+<line x1="918" y1="232" x2="918" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="988" y1="232" x2="1014" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="991" y1="75" x2="1011" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1049.0,58 1027.0,96 1071.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1049.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1049.0" y="112" text-anchor="middle" font-size="10">Salmuera</text>
+<text x="1049.0" y="125" text-anchor="middle" font-size="10" font-weight="600">36 h</text>
+<line x1="1014" y1="232" x2="1084" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1049.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">36 h</text>
+<line x1="1014" y1="232" x2="1014" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1084" y1="232" x2="1110" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1087" y1="75" x2="1107" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1145.0,58 1123.0,96 1167.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1145.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1145.0" y="112" text-anchor="middle" font-size="10">Oreo</text>
+<text x="1145.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="1110" y1="232" x2="1180" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1145.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="1110" y1="232" x2="1110" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1180" y1="232" x2="1206" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1183" y1="75" x2="1203" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1241.0,58 1219.0,96 1263.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1241.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1241.0" y="112" text-anchor="middle" font-size="10">Maduración</text>
+<text x="1241.0" y="125" text-anchor="middle" font-size="10" font-weight="600">150 d</text>
+<line x1="1206" y1="232" x2="1276" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1241.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">150 d</text>
+<line x1="1206" y1="232" x2="1206" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1276" y1="232" x2="1302" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1279" y1="75" x2="1299" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1302" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1361.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Acondicionamiento</text>
+<rect x="1302" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1308" y="103" font-size="10">C/T: <tspan font-weight="600">150 min</tspan></text>
+<text x="1308" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="1308" y="131" font-size="9.5" fill="#24292f">Disp.: 94 %</text>
+<line x1="1302" y1="262" x2="1420" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1361.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">150 min</text>
+<line x1="1302" y1="232" x2="1302" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1420" y1="262" x2="1446" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1423" y1="75" x2="1443" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1446" y="55" width="118" height="34" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1505.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Empaque</text>
+<rect x="1446" y="89" width="118" height="76" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1452" y="103" font-size="10">C/T: <tspan font-weight="600">333,3 min</tspan></text>
+<text x="1452" y="117" font-size="9.5" fill="#24292f">C/O: 0 (dedicada)</text>
+<text x="1452" y="131" font-size="9.5" fill="#24292f">Disp.: 88 %</text>
+<text x="1452" y="145" font-size="9.5" fill="#24292f">Velocidad: 450 un/h</text>
+<text x="1452" y="159" font-size="9.5" fill="#24292f">Personas: 3 (manual)</text>
+<line x1="1446" y1="262" x2="1564" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1505.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">333,3 min</text>
+<line x1="1446" y1="232" x2="1446" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1564" y1="262" x2="1590" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1567" y1="75" x2="1587" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1625.0,58 1603.0,96 1647.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1625.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1625.0" y="112" text-anchor="middle" font-size="10">Retención PT</text>
+<text x="1625.0" y="125" text-anchor="middle" font-size="10" font-weight="600">5 d</text>
+<line x1="1590" y1="232" x2="1660" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1625.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">5 d</text>
+<line x1="1590" y1="232" x2="1590" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1663" y1="95" x2="1692" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<g><polygon points="1696,70 1726,50 1756,70 1786,50 1786,130 1696,130" fill="#f6f8fa" stroke="#57606a"/><text x="1741" y="100" text-anchor="middle" font-size="11">Clientes</text><text x="1741" y="114" text-anchor="middle" font-size="10" fill="#57606a">distribución</text></g>
+<text x="20" y="232" font-size="10" fill="#9a6700">Espera</text><text x="20" y="266" font-size="10" fill="#1a7f37">Proceso</text>
+<rect x="1694" y="212" width="132" height="66" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1700" y="230" font-size="10">Lead time: <tspan font-weight="700">3.793,5 h</tspan></text>
+<text x="1700" y="246" font-size="10">= 158,06 d</text>
+<text x="1700" y="262" font-size="10">Proceso: <tspan font-weight="700">13,1 h</tspan></text>
+<text x="1700" y="276" font-size="10">% proceso: 0,35 %</text>
+</svg></div><h2>VSM 2 — Estado futuro (1 empacadora compartida)</h2>
+<p class="muted">Flujo de información</p>
+<div class="scroll"><svg viewBox="0 0 900 110" width="900" height="110" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ai" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8250df"/></marker></defs>
+<rect x="20" y="10" width="170" height="44" fill="#fbefff" stroke="#8250df"/><text x="105" y="30" text-anchor="middle" font-size="11" font-weight="600">Ganaderos</text><text x="105" y="45" text-anchor="middle" font-size="10">pedido diario de leche</text>
+<rect x="360" y="10" width="190" height="44" fill="#fbefff" stroke="#8250df"/><text x="455" y="30" text-anchor="middle" font-size="11" font-weight="600">Planeación de producción</text><text x="455" y="45" text-anchor="middle" font-size="10">7 lotes/día (3 C · 2 M · 2 S)</text>
+<rect x="710" y="10" width="170" height="44" fill="#fbefff" stroke="#8250df"/><text x="795" y="30" text-anchor="middle" font-size="11" font-weight="600">Clientes</text><text x="795" y="45" text-anchor="middle" font-size="10">pedidos / pronóstico</text>
+<line x1="708" y1="32" x2="553" y2="32" stroke="#8250df" stroke-width="1.5" marker-end="url(#ai)"/>
+<line x1="358" y1="32" x2="193" y2="32" stroke="#8250df" stroke-width="1.5" marker-end="url(#ai)"/>
+<rect x="330" y="66" width="250" height="36" fill="#ddf4ff" stroke="#0969da"/><text x="455" y="82" text-anchor="middle" font-size="10.5" font-weight="600">SCADA Node-RED + Allen-Bradley (nivel 3)</text><text x="455" y="96" text-anchor="middle" font-size="9.5">recetas, conteo de quesos y cajas en el empaque</text>
+<line x1="455" y1="56" x2="455" y2="64" stroke="#8250df" stroke-width="1.5" marker-end="url(#ai)"/>
+</svg></div>
+<h3>Campesino</h3><div class="scroll"><svg viewBox="0 0 1644 300" width="1644" height="300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker></defs>
+<g><polygon points="20,70 50,50 80,70 110,50 110,130 20,130" fill="#f6f8fa" stroke="#57606a"/><text x="65" y="100" text-anchor="middle" font-size="11">Ganaderos</text><text x="65" y="114" text-anchor="middle" font-size="10" fill="#57606a">leche cruda</text></g>
+<line x1="112" y1="95" x2="146" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<polygon points="185.0,58 163.0,96 207.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="185.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="185.0" y="112" text-anchor="middle" font-size="10">Silo de leche</text>
+<text x="185.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="150" y1="232" x2="220" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="185.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="150" y1="232" x2="150" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="220" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="223" y1="75" x2="243" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="246" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="305.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Pasteurización</text>
+<rect x="246" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="252" y="103" font-size="10">C/T: <tspan font-weight="600">54 min</tspan></text>
+<text x="252" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="252" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="246" y1="262" x2="364" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="305.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">54 min</text>
+<line x1="246" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="364" y1="262" x2="390" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="367" y1="75" x2="387" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="390" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="449.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Inoculación</text>
+<rect x="390" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="396" y="103" font-size="10">C/T: <tspan font-weight="600">30 min</tspan></text>
+<text x="396" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="396" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<line x1="390" y1="262" x2="508" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="449.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">30 min</text>
+<line x1="390" y1="232" x2="390" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="508" y1="262" x2="534" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="511" y1="75" x2="531" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="534" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="593.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Tina (cuajado)</text>
+<rect x="534" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="540" y="103" font-size="10">C/T: <tspan font-weight="600">90 min</tspan></text>
+<text x="540" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="540" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<text x="540" y="145" font-size="9.5" fill="#24292f">Equipos: 3 tinas</text>
+<line x1="534" y1="262" x2="652" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="593.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">90 min</text>
+<line x1="534" y1="232" x2="534" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="652" y1="262" x2="678" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="655" y1="75" x2="675" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="713.0,58 691.0,96 735.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="713.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="713.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="713.0" y="125" text-anchor="middle" font-size="10" font-weight="600">10 min</text>
+<line x1="678" y1="232" x2="748" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="713.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">10 min</text>
+<line x1="678" y1="232" x2="678" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="748" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="751" y1="75" x2="771" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="774" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="833.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Salado en masa</text>
+<rect x="774" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="780" y="103" font-size="10">C/T: <tspan font-weight="600">15 min</tspan></text>
+<text x="780" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="780" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="774" y1="262" x2="892" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="833.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">15 min</text>
+<line x1="774" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="892" y1="262" x2="918" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="895" y1="75" x2="915" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="953.0,58 931.0,96 975.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="953.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="953.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="953.0" y="125" text-anchor="middle" font-size="10" font-weight="600">15 min</text>
+<line x1="918" y1="232" x2="988" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="953.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">15 min</text>
+<line x1="918" y1="232" x2="918" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="988" y1="232" x2="1014" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="991" y1="75" x2="1011" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1014" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1073.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Moldeo y prensado</text>
+<rect x="1014" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1020" y="103" font-size="10">C/T: <tspan font-weight="600">60 min</tspan></text>
+<text x="1020" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="1020" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<text x="1020" y="145" font-size="9.5" fill="#24292f">Uso: compartido</text>
+<line x1="1014" y1="262" x2="1132" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1073.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">60 min</text>
+<line x1="1014" y1="232" x2="1014" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1132" y1="262" x2="1158" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1135" y1="75" x2="1155" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1193.0,58 1171.0,96 1215.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1193.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1193.0" y="112" text-anchor="middle" font-size="10">Enfriamiento</text>
+<text x="1193.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="1158" y1="232" x2="1228" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1193.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="1158" y1="232" x2="1158" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1228" y1="232" x2="1254" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1231" y1="75" x2="1251" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1254" y="55" width="118" height="34" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1313.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Empaque</text>
+<rect x="1254" y="89" width="118" height="76" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1260" y="103" font-size="10">C/T: <tspan font-weight="600">63 min</tspan></text>
+<text x="1260" y="117" font-size="9.5" fill="#24292f">C/O: 20 min (planificado)</text>
+<text x="1260" y="131" font-size="9.5" fill="#24292f">Disp.: 88 %</text>
+<text x="1260" y="145" font-size="9.5" fill="#24292f">Velocidad: ≈ 2.057 un/h</text>
+<text x="1260" y="159" font-size="9.5" fill="#24292f">Encajonado: automático</text>
+<line x1="1254" y1="262" x2="1372" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1313.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">63 min</text>
+<line x1="1254" y1="232" x2="1254" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1372" y1="262" x2="1398" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1375" y1="75" x2="1395" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1433.0,58 1411.0,96 1455.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1433.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1433.0" y="112" text-anchor="middle" font-size="10">Retención PT</text>
+<text x="1433.0" y="125" text-anchor="middle" font-size="10" font-weight="600">3 d</text>
+<line x1="1398" y1="232" x2="1468" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1433.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">3 d</text>
+<line x1="1398" y1="232" x2="1398" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1471" y1="95" x2="1500" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<g><polygon points="1504,70 1534,50 1564,70 1594,50 1594,130 1504,130" fill="#f6f8fa" stroke="#57606a"/><text x="1549" y="100" text-anchor="middle" font-size="11">Clientes</text><text x="1549" y="114" text-anchor="middle" font-size="10" fill="#57606a">distribución</text></g>
+<text x="20" y="232" font-size="10" fill="#9a6700">Espera</text><text x="20" y="266" font-size="10" fill="#1a7f37">Proceso</text>
+<rect x="1502" y="212" width="132" height="66" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1508" y="230" font-size="10">Lead time: <tspan font-weight="700">101,6 h</tspan></text>
+<text x="1508" y="246" font-size="10">= 4,23 d</text>
+<text x="1508" y="262" font-size="10">Proceso: <tspan font-weight="700">312 min</tspan></text>
+<text x="1508" y="276" font-size="10">% proceso: 5,12 %</text>
+</svg></div>
+<h3>Mozzarella</h3><div class="scroll"><svg viewBox="0 0 1548 300" width="1548" height="300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker></defs>
+<g><polygon points="20,70 50,50 80,70 110,50 110,130 20,130" fill="#f6f8fa" stroke="#57606a"/><text x="65" y="100" text-anchor="middle" font-size="11">Ganaderos</text><text x="65" y="114" text-anchor="middle" font-size="10" fill="#57606a">leche cruda</text></g>
+<line x1="112" y1="95" x2="146" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<polygon points="185.0,58 163.0,96 207.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="185.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="185.0" y="112" text-anchor="middle" font-size="10">Silo de leche</text>
+<text x="185.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="150" y1="232" x2="220" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="185.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="150" y1="232" x2="150" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="220" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="223" y1="75" x2="243" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="246" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="305.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Pasteurización</text>
+<rect x="246" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="252" y="103" font-size="10">C/T: <tspan font-weight="600">54 min</tspan></text>
+<text x="252" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="252" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="246" y1="262" x2="364" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="305.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">54 min</text>
+<line x1="246" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="364" y1="262" x2="390" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="367" y1="75" x2="387" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="390" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="449.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Inoculación</text>
+<rect x="390" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="396" y="103" font-size="10">C/T: <tspan font-weight="600">30 min</tspan></text>
+<text x="396" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="396" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<line x1="390" y1="262" x2="508" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="449.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">30 min</text>
+<line x1="390" y1="232" x2="390" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="508" y1="262" x2="534" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="511" y1="75" x2="531" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="534" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="593.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Tina (cuajado)</text>
+<rect x="534" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="540" y="103" font-size="10">C/T: <tspan font-weight="600">90 min</tspan></text>
+<text x="540" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="540" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<text x="540" y="145" font-size="9.5" fill="#24292f">Equipos: 3 tinas</text>
+<line x1="534" y1="262" x2="652" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="593.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">90 min</text>
+<line x1="534" y1="232" x2="534" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="652" y1="262" x2="678" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="655" y1="75" x2="675" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="713.0,58 691.0,96 735.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="713.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="713.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="713.0" y="125" text-anchor="middle" font-size="10" font-weight="600">10 min</text>
+<line x1="678" y1="232" x2="748" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="713.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">10 min</text>
+<line x1="678" y1="232" x2="678" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="748" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="751" y1="75" x2="771" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="774" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="833.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Estirado / hilado</text>
+<rect x="774" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="780" y="103" font-size="10">C/T: <tspan font-weight="600">60 min</tspan></text>
+<text x="780" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="780" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="774" y1="262" x2="892" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="833.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">60 min</text>
+<line x1="774" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="892" y1="262" x2="918" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="895" y1="75" x2="915" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="918" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="977.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Enfriamiento</text>
+<rect x="918" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="924" y="103" font-size="10">C/T: <tspan font-weight="600">75 min</tspan></text>
+<text x="924" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="924" y="131" font-size="9.5" fill="#24292f">Disp.: 94 %</text>
+<line x1="918" y1="262" x2="1036" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="977.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">75 min</text>
+<line x1="918" y1="232" x2="918" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1036" y1="262" x2="1062" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1039" y1="75" x2="1059" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1097.0,58 1075.0,96 1119.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1097.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1097.0" y="112" text-anchor="middle" font-size="10">Reposo</text>
+<text x="1097.0" y="125" text-anchor="middle" font-size="10" font-weight="600">30 min</text>
+<line x1="1062" y1="232" x2="1132" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1097.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">30 min</text>
+<line x1="1062" y1="232" x2="1062" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1132" y1="232" x2="1158" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1135" y1="75" x2="1155" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1158" y="55" width="118" height="34" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1217.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Empaque</text>
+<rect x="1158" y="89" width="118" height="76" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1164" y="103" font-size="10">C/T: <tspan font-weight="600">57,8 min</tspan></text>
+<text x="1164" y="117" font-size="9.5" fill="#24292f">C/O: 20 min (planificado)</text>
+<text x="1164" y="131" font-size="9.5" fill="#24292f">Disp.: 88 %</text>
+<text x="1164" y="145" font-size="9.5" fill="#24292f">Velocidad: ≈ 2.057 un/h</text>
+<text x="1164" y="159" font-size="9.5" fill="#24292f">Encajonado: automático</text>
+<line x1="1158" y1="262" x2="1276" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1217.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">57,8 min</text>
+<line x1="1158" y1="232" x2="1158" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1276" y1="262" x2="1302" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1279" y1="75" x2="1299" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1337.0,58 1315.0,96 1359.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1337.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1337.0" y="112" text-anchor="middle" font-size="10">Retención PT</text>
+<text x="1337.0" y="125" text-anchor="middle" font-size="10" font-weight="600">3 d</text>
+<line x1="1302" y1="232" x2="1372" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1337.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">3 d</text>
+<line x1="1302" y1="232" x2="1302" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1375" y1="95" x2="1404" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<g><polygon points="1408,70 1438,50 1468,70 1498,50 1498,130 1408,130" fill="#f6f8fa" stroke="#57606a"/><text x="1453" y="100" text-anchor="middle" font-size="11">Clientes</text><text x="1453" y="114" text-anchor="middle" font-size="10" fill="#57606a">distribución</text></g>
+<text x="20" y="232" font-size="10" fill="#9a6700">Espera</text><text x="20" y="266" font-size="10" fill="#1a7f37">Proceso</text>
+<rect x="1406" y="212" width="132" height="66" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1412" y="230" font-size="10">Lead time: <tspan font-weight="700">90,8 h</tspan></text>
+<text x="1412" y="246" font-size="10">= 3,78 d</text>
+<text x="1412" y="262" font-size="10">Proceso: <tspan font-weight="700">6,1 h</tspan></text>
+<text x="1412" y="276" font-size="10">% proceso: 6,73 %</text>
+</svg></div>
+<h3>Sopó</h3><div class="scroll"><svg viewBox="0 0 1836 300" width="1836" height="300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker></defs>
+<g><polygon points="20,70 50,50 80,70 110,50 110,130 20,130" fill="#f6f8fa" stroke="#57606a"/><text x="65" y="100" text-anchor="middle" font-size="11">Ganaderos</text><text x="65" y="114" text-anchor="middle" font-size="10" fill="#57606a">leche cruda</text></g>
+<line x1="112" y1="95" x2="146" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<polygon points="185.0,58 163.0,96 207.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="185.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="185.0" y="112" text-anchor="middle" font-size="10">Silo de leche</text>
+<text x="185.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="150" y1="232" x2="220" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="185.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="150" y1="232" x2="150" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="220" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="223" y1="75" x2="243" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="246" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="305.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Pasteurización</text>
+<rect x="246" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="252" y="103" font-size="10">C/T: <tspan font-weight="600">54 min</tspan></text>
+<text x="252" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="252" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<line x1="246" y1="262" x2="364" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="305.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">54 min</text>
+<line x1="246" y1="232" x2="246" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="364" y1="262" x2="390" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="367" y1="75" x2="387" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="390" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="449.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Inoculación</text>
+<rect x="390" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="396" y="103" font-size="10">C/T: <tspan font-weight="600">30 min</tspan></text>
+<text x="396" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="396" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<line x1="390" y1="262" x2="508" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="449.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">30 min</text>
+<line x1="390" y1="232" x2="390" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="508" y1="262" x2="534" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="511" y1="75" x2="531" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="534" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="593.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Tina (cuajado)</text>
+<rect x="534" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="540" y="103" font-size="10">C/T: <tspan font-weight="600">120 min</tspan></text>
+<text x="540" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="540" y="131" font-size="9.5" fill="#24292f">Disp.: 90 %</text>
+<text x="540" y="145" font-size="9.5" fill="#24292f">Equipos: 3 tinas</text>
+<line x1="534" y1="262" x2="652" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="593.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">120 min</text>
+<line x1="534" y1="232" x2="534" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="652" y1="262" x2="678" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="655" y1="75" x2="675" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="713.0,58 691.0,96 735.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="713.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="713.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="713.0" y="125" text-anchor="middle" font-size="10" font-weight="600">10 min</text>
+<line x1="678" y1="232" x2="748" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="713.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">10 min</text>
+<line x1="678" y1="232" x2="678" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="748" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="751" y1="75" x2="771" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="774" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="833.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Moldeo y prensado</text>
+<rect x="774" y="89" width="118" height="62" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="780" y="103" font-size="10">C/T: <tspan font-weight="600">100 min</tspan></text>
+<text x="780" y="117" font-size="9.5" fill="#24292f">C/O: 30 min</text>
+<text x="780" y="131" font-size="9.5" fill="#24292f">Disp.: 91 %</text>
+<text x="780" y="145" font-size="9.5" fill="#24292f">Uso: compartido</text>
+<line x1="774" y1="262" x2="892" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="833.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">100 min</text>
+<line x1="774" y1="232" x2="774" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="892" y1="262" x2="918" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="895" y1="75" x2="915" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="953.0,58 931.0,96 975.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="953.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="953.0" y="112" text-anchor="middle" font-size="10">Espera</text>
+<text x="953.0" y="125" text-anchor="middle" font-size="10" font-weight="600">15 min</text>
+<line x1="918" y1="232" x2="988" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="953.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">15 min</text>
+<line x1="918" y1="232" x2="918" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="988" y1="232" x2="1014" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="991" y1="75" x2="1011" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1049.0,58 1027.0,96 1071.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1049.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1049.0" y="112" text-anchor="middle" font-size="10">Salmuera</text>
+<text x="1049.0" y="125" text-anchor="middle" font-size="10" font-weight="600">36 h</text>
+<line x1="1014" y1="232" x2="1084" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1049.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">36 h</text>
+<line x1="1014" y1="232" x2="1014" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1084" y1="232" x2="1110" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1087" y1="75" x2="1107" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1145.0,58 1123.0,96 1167.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1145.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1145.0" y="112" text-anchor="middle" font-size="10">Oreo</text>
+<text x="1145.0" y="125" text-anchor="middle" font-size="10" font-weight="600">12 h</text>
+<line x1="1110" y1="232" x2="1180" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1145.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">12 h</text>
+<line x1="1110" y1="232" x2="1110" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1180" y1="232" x2="1206" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1183" y1="75" x2="1203" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1241.0,58 1219.0,96 1263.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1241.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1241.0" y="112" text-anchor="middle" font-size="10">Maduración</text>
+<text x="1241.0" y="125" text-anchor="middle" font-size="10" font-weight="600">150 d</text>
+<line x1="1206" y1="232" x2="1276" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1241.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">150 d</text>
+<line x1="1206" y1="232" x2="1206" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1276" y1="232" x2="1302" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1279" y1="75" x2="1299" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1302" y="55" width="118" height="34" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1361.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Acondicionamiento</text>
+<rect x="1302" y="89" width="118" height="48" fill="#ffffff" stroke="#24292f" stroke-width="1.2"/>
+<text x="1308" y="103" font-size="10">C/T: <tspan font-weight="600">150 min</tspan></text>
+<text x="1308" y="117" font-size="9.5" fill="#24292f">C/O: 0</text>
+<text x="1308" y="131" font-size="9.5" fill="#24292f">Disp.: 94 %</text>
+<line x1="1302" y1="262" x2="1420" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1361.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">150 min</text>
+<line x1="1302" y1="232" x2="1302" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1420" y1="262" x2="1446" y2="262" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1423" y1="75" x2="1443" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<rect x="1446" y="55" width="118" height="34" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1505.0" y="76" text-anchor="middle" font-size="11" font-weight="600">Empaque</text>
+<rect x="1446" y="89" width="118" height="76" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="1452" y="103" font-size="10">C/T: <tspan font-weight="600">72,9 min</tspan></text>
+<text x="1452" y="117" font-size="9.5" fill="#24292f">C/O: 20 min (planificado)</text>
+<text x="1452" y="131" font-size="9.5" fill="#24292f">Disp.: 88 %</text>
+<text x="1452" y="145" font-size="9.5" fill="#24292f">Velocidad: ≈ 2.057 un/h</text>
+<text x="1452" y="159" font-size="9.5" fill="#24292f">Encajonado: automático</text>
+<line x1="1446" y1="262" x2="1564" y2="262" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="1505.0" y="278" text-anchor="middle" font-size="10" fill="#1a7f37">72,9 min</text>
+<line x1="1446" y1="232" x2="1446" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1564" y1="262" x2="1590" y2="232" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="1567" y1="75" x2="1587" y2="75" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar)"/>
+<polygon points="1625.0,58 1603.0,96 1647.0,96" fill="#fff8c5" stroke="#9a6700"/>
+<text x="1625.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6700">I</text>
+<text x="1625.0" y="112" text-anchor="middle" font-size="10">Retención PT</text>
+<text x="1625.0" y="125" text-anchor="middle" font-size="10" font-weight="600">5 d</text>
+<line x1="1590" y1="232" x2="1660" y2="232" stroke="#9a6700" stroke-width="2.5"/>
+<text x="1625.0" y="226" text-anchor="middle" font-size="10" fill="#9a6700">5 d</text>
+<line x1="1590" y1="232" x2="1590" y2="262" stroke="#8c959f" stroke-dasharray="2,2"/>
+<line x1="1663" y1="95" x2="1692" y2="95" stroke="#57606a" stroke-width="1.5" marker-end="url(#ar)"/>
+<g><polygon points="1696,70 1726,50 1756,70 1786,50 1786,130 1696,130" fill="#f6f8fa" stroke="#57606a"/><text x="1741" y="100" text-anchor="middle" font-size="11">Clientes</text><text x="1741" y="114" text-anchor="middle" font-size="10" fill="#57606a">distribución</text></g>
+<text x="20" y="232" font-size="10" fill="#9a6700">Espera</text><text x="20" y="266" font-size="10" fill="#1a7f37">Proceso</text>
+<rect x="1694" y="212" width="132" height="66" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1700" y="230" font-size="10">Lead time: <tspan font-weight="700">3.789,2 h</tspan></text>
+<text x="1700" y="246" font-size="10">= 157,88 d</text>
+<text x="1700" y="262" font-size="10">Proceso: <tspan font-weight="700">8,8 h</tspan></text>
+<text x="1700" y="276" font-size="10">% proceso: 0,23 %</text>
+</svg></div>
+<h2>Notas</h2>
+<ul>
+<li>Sopó: el lead time incluye 150 días de maduración; el ahorro del empaque casi no se nota en ese total.</li>
+<li>El C/O de 20 min de la empacadora única se trata como parada planificada (≈ 4,4 cambios por día). Las dedicadas no cambian de producto.</li>
+<li>Estos tiempos no incluyen la cola antes del empaque.</li>
+</ul>
+</div></body></html>
