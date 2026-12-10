@@ -1,7 +1,5 @@
 # Diseño y selección de la celda
 
-**Estado:** en desarrollo. Faltan las alternativas, la carga total y las fichas técnicas.
-
 ## Información visible en la presentación
 
 Robot ABB IRB 460; capacidad indicada 110 kg y alcance 2,4 m. Gripper de vacío: 20 kg y 0,84 m según la presentación. Falta confirmar qué representa cada dato del gripper.
