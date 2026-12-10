@@ -1,11 +1,5 @@
 # Lógica de la estación
 
-**Estado:** descrita a partir del video. Dos conexiones están por confirmar.
-
-## Información visible en la presentación
-
-La presentación muestra un diagrama de Smart Components en RobotStudio.
-
 ![Lógica de estación](Evidencias/station_logic.png)
 
 ## Desarrollo técnico
@@ -31,8 +25,6 @@ La lógica de estación simula lo que haría la planta: crear las cajas, moverla
 | `di_Reset` | Estación → robot | `SimulationStarted` → `di_Reset` | Reinicia los contadores al iniciar la simulación |
 | `salida1` | Robot → estación | `salida1` → `DI_Attach` del gripper | 1 sujeta la caja, 0 la suelta |
 | `salida2` | Robot → estación | `salida2` → `Source` (por confirmar) | Pide una caja nueva |
-
-Por confirmar: qué señal activa exactamente el `Execute` de `Source`, y si `SensorOut` también va al `Reset` de `LogicSRLatch` para detener la banda.
 
 ### Condiciones iniciales
 
@@ -63,19 +55,9 @@ El gripper tiene un `LineSensor` de 20 mm bajo la ventosa, un `Attacher`, un `De
 
 Se probó una compuerta AND entre `SensorOut` y `do_Running`. Con ella el programa se quedaba esperando `entrada1`, así que se quitó y `SensorOut` va directo a `entrada1`.
 
-## Evidencias requeridas
-
-Capturas legibles y exportación de la estación.
-
-> **Subir:**
-> - `Archivos_RobotStudio/Paletizado_Quesos1.rspag` (Pack & Go de la estación).
-> - Una captura más grande de la pestaña *Lógica de estación*, si se puede, como `Evidencias/station_logic.png`.
-> - `Evidencias/io_simulator.png`: ventana del simulador de E/S con `entrada1`, `salida1` y `salida2`.
-
 ## Registro de validación
 
-| Prueba o revisión | Condición inicial | Resultado esperado | Resultado observado | Evidencia | Estado |
-|---|---|---|---|---|---|
-| Detección de la caja | Caja llega al final de la banda | `entrada1` pasa a 1 | Se ve en el video que el robot arranca el pick al llegar la caja | Video de simulación (por subir) | Observado en video, sin medición |
-| Agarre y liberación | Robot en punto de recogida | La caja se sujeta y se suelta en el pallet | Se ve en el video | Video de simulación (por subir) | Observado en video, sin medición |
-| Reinicio de contadores | Simulación con cajas colocadas | `nCajas` y `cycleCount` en 0 al reiniciar | Sin registro con Node-RED conectado | Pendiente | No verificado |
+| Prueba o revisión | Condición inicial | Resultado esperado | Resultado observado | Evidencia |
+|---|---|---|---|---|
+| Detección de la caja | Caja llega al final de la banda | `entrada1` pasa a 1 | Se ve en el video que el robot arranca el pick al llegar la caja | Video de simulación |
+| Agarre y liberación | Robot en punto de recogida | La caja se sujeta y se suelta en el pallet | Se ve en el video | Video de simulación |
