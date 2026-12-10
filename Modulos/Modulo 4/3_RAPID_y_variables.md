@@ -13,8 +13,8 @@ Son variables persistentes (PERS). Los nombres no se cambian porque Node-RED los
 | `cmdRun` | Orden de marcha: TRUE = START, FALSE = STOP | bool | Node-RED → robot | Se ve como `Boolean` en Node-RED |
 | `robotBusy` | El robot está haciendo un ciclo | bool | Robot → Node-RED | Se lee en Node-RED |
 | `robotReady` | El robot está listo y espera START | bool | Robot → Node-RED | Se lee en Node-RED |
-| `cycleCount` | Pallets completados | num (por confirmar) | Robot → Node-RED | Se lee en Node-RED |
-| `nCajas` | Cajas puestas en el pallet actual (0 a 12) | num (por confirmar) | Solo en el robot | No se lee en el flujo actual |
+| `cycleCount` | Pallets completados | num  | Robot → Node-RED | Se lee en Node-RED |
+| `nCajas` | Cajas puestas en el pallet actual (0 a 12) | num  | Solo en el robot | No se lee en el flujo actual |
 
 ### Señales de entrada y salida
 
