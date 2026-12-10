@@ -2,8 +2,8 @@
 
 ## Información visible en la presentación
 
-Robot ABB IRB 460; capacidad indicada 110 kg y alcance 2,4 m. Gripper de vacío: 20 kg y 0,84 m según la presentación. Falta confirmar qué representa cada dato del gripper.
-
+Robot ABB IRB 460: capacidad de carga 110 kg y alcance 2,4 m. 
+Gripper de vacío: capacidad de carga 20 kg y 0,84 m de longitud.
 ## Desarrollo técnico
 
 ### Qué hace la celda
@@ -28,14 +28,13 @@ La estación de RobotStudio se llama `Paletizado_Quesos1`.
 | Emergencia y luz | `emergency`, `emergency_boton`, `torre_luz` | Botón y torre de luz (modelos 3D) |
 | Zona de seguridad | `World_Zone` | Volumen rojo que el robot no debe tocar |
 
-Falta explicar para qué sirve el componente `SMS_PB` que aparece en el árbol de la estación.
 
 ![Layout de la celda](Evidencias/layout_celda.png)
 
 ### Flujo del producto
 
 1. La caja aparece al inicio de la banda.
-2. La banda la mueve hasta el punto de recogida (500 mm/s).
+2. La banda la mueve hasta el punto de recogida.
 3. El sensor avisa al robot que la caja llegó.
 4. El robot baja, activa la ventosa y levanta la caja.
 5. El robot la lleva a la posición que le toca en el pallet y la suelta.
@@ -43,29 +42,19 @@ Falta explicar para qué sirve el componente `SMS_PB` que aparece en el árbol d
 
 ### Alternativas y criterios de selección
 
-| Elemento | Elegido | Alternativas consideradas | Por qué se eligió |
-|---|---|---|---|
-| Robot | ABB IRB 460 | Pendiente | Pendiente |
-| Herramienta | Ventosa de vacío | Pendiente | Pendiente |
-| Patrón de paletizado | 3 pisos × 4 cajas | Pendiente | Pendiente |
+| Elemento | Elegido | Por qué se eligió |
+|---|---|---|
+| Robot | ABB IRB 460 | Robot comercial, que cumple con el alcance y capacidad de carga necesaria. |
+| Herramienta | Ventosa de vacío | Gripper comercial, además de que no tiene una geometría compleja que haga difícil su uso. |
+| Patrón de paletizado | 3 pisos × 4 cajas (simuladas) | Un total de 36 cajas, cada una con 20 unidades de queso(250 g) |
 
-### Carga total y alcance
+### Carga total
 
 | Dato | Valor | Observación |
 |---|---|---|
-| Peso de la caja | Pendiente | |
-| Peso del gripper | Pendiente | Confirmar si es el valor de 20 kg de la presentación |
-| Carga total | Pendiente | Debe ser menor a 110 kg |
-| Distancia máxima que debe alcanzar | Pendiente | Debe ser menor a 2,4 m |
-
-## Evidencias requeridas
-
-Tabla comparativa de alternativas, ficha técnica y plano final.
-
-> **Subir:**
-> - `Evidencias/ficha_IRB460.pdf` y `Evidencias/ficha_gripper.pdf` (hojas de datos del fabricante).
-> - `Evidencias/vista_planta.png`: captura de la celda desde arriba, con medidas.
-> - `Archivos_RobotStudio/Paletizado_Quesos1.rspag`: estación completa (Pack & Go).
+| Peso de la caja | ~15 kg | Recordar que cada caja simulada son 3 cajas que llegan juntas |
+| Peso del gripper | 8 kg | --- |
+| Carga total | ~23 kg | Debe ser menor a 110 kg |
 
 ## Registro de validación
 
