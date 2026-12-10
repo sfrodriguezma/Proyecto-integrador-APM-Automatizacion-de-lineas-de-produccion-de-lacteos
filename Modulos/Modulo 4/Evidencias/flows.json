@@ -1,0 +1,550 @@
+[
+    {
+        "id": "e1613f3ef1c97973",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6f361aad42c0b2cd",
+        "type": "OpcUa-Browser",
+        "z": "e1613f3ef1c97973",
+        "endpoint": "cbd2f91fe70dc2ef",
+        "item": "",
+        "datatype": "",
+        "topic": "",
+        "items": [],
+        "name": "Explorar ABB_PalletQ",
+        "x": 330,
+        "y": 400,
+        "wires": [
+            [
+                "22ce91b0d71e2c7d"
+            ]
+        ]
+    },
+    {
+        "id": "3c9b7dae3b63f6df",
+        "type": "inject",
+        "z": "e1613f3ef1c97973",
+        "name": "Explorar servidor",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 380,
+        "wires": [
+            [
+                "6f361aad42c0b2cd"
+            ]
+        ]
+    },
+    {
+        "id": "b67f33231a55a3a4",
+        "type": "debug",
+        "z": "e1613f3ef1c97973",
+        "name": "Respuesta OPC UA",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "22ce91b0d71e2c7d",
+        "type": "function",
+        "z": "e1613f3ef1c97973",
+        "name": "Listar objetos OPC UA",
+        "func": "if (!Array.isArray(msg.payload)) {\n    return msg;\n}\n\nmsg.payload = msg.payload.map((obj, i) => {\n    const item = obj.item || obj;\n\n    return `${i}: ${item.browseName?.name || \"Sin nombre\"} | ${item.nodeId}`;\n}).join(\"\\n\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 420,
+        "wires": [
+            [
+                "b67f33231a55a3a4"
+            ]
+        ]
+    },
+    {
+        "id": "a32e630220a39932",
+        "type": "OpcUa-Client",
+        "z": "e1613f3ef1c97973",
+        "endpoint": "77ef3ef27a643152",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": true,
+        "name": "Leer variables ABB",
+        "applicationName": "",
+        "applicationUri": "",
+        "x": 350,
+        "y": 540,
+        "wires": [
+            [
+                "423f49aead5cd60e",
+                "df47ef51fa95375d"
+            ],
+            [
+                "423f49aead5cd60e",
+                "df47ef51fa95375d"
+            ],
+            [
+                "423f49aead5cd60e",
+                "df47ef51fa95375d"
+            ]
+        ]
+    },
+    {
+        "id": "5a76101d1dce7f57",
+        "type": "inject",
+        "z": "e1613f3ef1c97973",
+        "name": "Leer robotReady",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1/robotReady",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 500,
+        "wires": [
+            [
+                "a32e630220a39932"
+            ]
+        ]
+    },
+    {
+        "id": "423f49aead5cd60e",
+        "type": "debug",
+        "z": "e1613f3ef1c97973",
+        "name": "Valor robotReady",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 610,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "434728c32479b102",
+        "type": "inject",
+        "z": "e1613f3ef1c97973",
+        "name": "Leer cycleCount",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1/cycleCount",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 580,
+        "wires": [
+            [
+                "a32e630220a39932"
+            ]
+        ]
+    },
+    {
+        "id": "b215d23720d76f74",
+        "type": "OpcUa-Client",
+        "z": "e1613f3ef1c97973",
+        "endpoint": "cbd2f91fe70dc2ef",
+        "action": "write",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": 1,
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": false,
+        "keepsessionalive": true,
+        "name": "Control ABB",
+        "applicationName": "",
+        "applicationUri": "",
+        "x": 630,
+        "y": 720,
+        "wires": [
+            [
+                "db5e79aa7ed772c0"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "1475d2362e83c3a2",
+        "type": "inject",
+        "z": "e1613f3ef1c97973",
+        "name": "START ABB",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1/cmdRun;datatype=Boolean",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 450,
+        "y": 660,
+        "wires": [
+            [
+                "b215d23720d76f74"
+            ]
+        ]
+    },
+    {
+        "id": "772c6ac8bc76b6c3",
+        "type": "inject",
+        "z": "e1613f3ef1c97973",
+        "name": "STOP ABB",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1/cmdRun;datatype=Boolean",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 440,
+        "y": 720,
+        "wires": [
+            [
+                "b215d23720d76f74"
+            ]
+        ]
+    },
+    {
+        "id": "db5e79aa7ed772c0",
+        "type": "debug",
+        "z": "e1613f3ef1c97973",
+        "name": "Respuesta START STOP",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 830,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "347ebc38beb0f928",
+        "type": "mqtt out",
+        "z": "e1613f3ef1c97973",
+        "name": "Publicar datos ABB",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "81652135b0b2c106",
+        "x": 830,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "df47ef51fa95375d",
+        "type": "function",
+        "z": "e1613f3ef1c97973",
+        "name": "Preparar datos MQTT",
+        "func": "if (msg.payload === undefined || !msg.topic) {\n    return null;\n}\n\nif (!msg.statusCode || msg.statusCode.value !== 0) {\n    return null;\n}\n\nif (msg.topic.endsWith(\"/robotReady\")) {\n    msg.topic = \"unal/apm2026-2/abb/ready\";\n}\nelse if (msg.topic.endsWith(\"/cycleCount\")) {\n    msg.topic = \"unal/apm2026-2/abb/cycles\";\n}\nelse if (msg.topic.endsWith(\"/robotBusy\")) {\n    msg.topic = \"unal/apm2026-2/abb/busy\";\n}\nelse {\n    return null;\n}\n\nmsg.payload = JSON.stringify(msg.payload);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 580,
+        "wires": [
+            [
+                "347ebc38beb0f928"
+            ]
+        ]
+    },
+    {
+        "id": "2541ac075cda6b8d",
+        "type": "mqtt in",
+        "z": "e1613f3ef1c97973",
+        "name": "Recibir datos ABB",
+        "topic": "unal/apm2026-2/abb/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "81652135b0b2c106",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 390,
+        "y": 1080,
+        "wires": [
+            [
+                "2d2096467c2fedcd"
+            ]
+        ]
+    },
+    {
+        "id": "2d2096467c2fedcd",
+        "type": "debug",
+        "z": "e1613f3ef1c97973",
+        "name": "Datos recibidos MQTT",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "69610bb05ee5fc35",
+        "type": "inject",
+        "z": "e1613f3ef1c97973",
+        "name": "Leer robotBusy",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1/robotBusy",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 540,
+        "wires": [
+            [
+                "a32e630220a39932"
+            ]
+        ]
+    },
+    {
+        "id": "975ba7c70af3b6d4",
+        "type": "mqtt in",
+        "z": "e1613f3ef1c97973",
+        "name": "Recibir comandos SCADA",
+        "topic": "unal/apm2026-2/abb/command",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "81652135b0b2c106",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 780,
+        "wires": [
+            [
+                "20b39ba9d811fa77",
+                "35f4e444e15a20e5"
+            ]
+        ]
+    },
+    {
+        "id": "20b39ba9d811fa77",
+        "type": "function",
+        "z": "e1613f3ef1c97973",
+        "name": "Convertir comandos SCADA",
+        "func": "if (msg.retain === true) {\n    return null;\n}\n\nlet comando = String(msg.payload).trim().toUpperCase();\n\nif (comando === \"START\" || comando === \"1\") {\n    msg.payload = true;\n}\nelse if (comando === \"STOP\" || comando === \"0\") {\n    msg.payload = false;\n}\nelse {\n    node.warn(\"Comando desconocido: \" + comando);\n    return null;\n}\n\nmsg.topic = \"ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1/cmdRun;datatype=Boolean\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 780,
+        "wires": [
+            [
+                "b215d23720d76f74"
+            ]
+        ]
+    },
+    {
+        "id": "35f4e444e15a20e5",
+        "type": "debug",
+        "z": "e1613f3ef1c97973",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "cbd2f91fe70dc2ef",
+        "type": "OpcUa-Endpoint",
+        "z": "5a4b43cdfa50c6b0",
+        "name": "opc",
+        "endpoint": "opc.tcp://localhost:61510/ABB.IoTGateway",
+        "secpol": "Basic256Sha256",
+        "secmode": "SignAndEncrypt",
+        "none": false,
+        "login": true,
+        "usercert": false,
+        "usercertificate": "",
+        "userprivatekey": ""
+    },
+    {
+        "id": "77ef3ef27a643152",
+        "type": "OpcUa-Endpoint",
+        "name": "opc",
+        "endpoint": "opc.tcp://localhost:61510/ABB.IoTGateway",
+        "secpol": "Basic256Sha256",
+        "secmode": "SignAndEncrypt",
+        "none": false,
+        "login": true,
+        "usercert": false,
+        "usercertificate": "",
+        "userprivatekey": ""
+    },
+    {
+        "id": "81652135b0b2c106",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "7453e8fbeea47713",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-opcua": "0.2.355"
+        }
+    }
+]
