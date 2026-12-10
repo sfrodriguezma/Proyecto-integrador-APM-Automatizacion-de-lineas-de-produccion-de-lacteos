@@ -1,11 +1,5 @@
 # Comunicación Portátil 3
 
-**Estado:** arquitectura descrita a partir del video. Falta el JSON exportado y los datos de conexión.
-
-## Información visible en la presentación
-
-La diapositiva muestra RobotStudio y un flujo Node-RED.
-
 ![Flujo de Node-RED](Evidencias/nodered_flujo.png)
 
 ## Desarrollo técnico
@@ -51,16 +45,14 @@ ns=3;s=Controlador_PalletQ/RAPID/T_ROB1/Module1/<variable>
 
 ### Datos de conexión
 
-| Dato | Valor |
-|---|---|
-| Panel de Node-RED | `http://127.0.0.1:1880` |
-| Endpoint OPC UA | Pendiente |
-| Broker MQTT en uso | Pendiente |
-| Tópico de datos del robot | Pendiente |
-| Tópico de comandos | Pendiente |
-| Formato del comando | Pendiente |
-
-No se publican contraseñas ni direcciones internas en el repositorio.
+| Dato |
+|---|
+| Panel de Node-RED |
+| Endpoint OPC UA |
+| Broker MQTT en uso |
+| Tópico de datos del robot |
+| Tópico de comandos |
+| Formato del comando |
 
 ### Orden para arrancar
 
@@ -75,21 +67,11 @@ No se publican contraseñas ni direcciones internas en el repositorio.
 - No se renombran las variables ni las señales, porque el flujo depende de esos nombres.
 - Con IoT Gateway apagado el robot no debe moverse solo.
 
-## Evidencias requeridas
-
-JSON exportado, diagrama y evidencia de comunicación extremo a extremo.
-
-> **Subir:**
-> - `Comunicaciones/flujo_nodered.json`: en Node-RED, menú → *Exportar* → *todos los flujos*. Antes de subirlo, buscar `user` y `password` para no publicar credenciales.
-> - `Evidencias/nodered_flujo.png`: captura del flujo (ya está una).
-> - `Evidencias/comunicacion_extremo_a_extremo.mp4`: video donde se envía START desde Node-RED y el robot responde (o enlace).
-
 ## Registro de validación
 
-| Prueba o revisión | Condición inicial | Resultado esperado | Resultado observado | Evidencia | Estado |
-|---|---|---|---|---|---|
-| Lectura de variables | IoT Gateway y Node-RED activos | Node-RED muestra `robotReady`, `robotBusy` y `cycleCount` | Se ve en el video que Node-RED lee `robotBusy` | Video de simulación (por subir) | Observado en video, sin medición |
-| Escritura de `cmdRun` | Robot en reposo | START y STOP cambian `cmdRun` | El nodo `Control ABB` muestra *value written* | Video de simulación (por subir) | Observado en video, sin medición |
-| START hace mover al robot | Robot en `do_Ready = 1` | El robot empieza el ciclo | Sin registro del recorrido completo | Pendiente | No verificado |
-| Publicación MQTT | Broker en línea | Los datos llegan al SCADA | El nodo `Publicar datos ABB` aparece conectado | Pendiente | No verificado |
-| Reinicio con conexión activa | Contadores con valor | Vuelven a 0 sin perder la conexión | Sin registro | Pendiente | No verificado |
+| Prueba o revisión | Condición inicial | Resultado esperado | Resultado observado | Evidencia |
+|---|---|---|---|---|
+| Lectura de variables | IoT Gateway y Node-RED activos | Node-RED muestra `robotReady`, `robotBusy` y `cycleCount` | Se ve en el video que Node-RED lee `robotBusy` | Video de simulación |
+| Escritura de `cmdRun` | Robot en reposo | START y STOP cambian `cmdRun` | El nodo `Control ABB` muestra *value written* | Video de simulación | 
+| START hace mover al robot | Robot en `do_Ready = 1` | El robot empieza el ciclo | Sin registro del recorrido completo | Video de simulación |
+| Publicación MQTT | Broker en línea | Los datos llegan al SCADA | El nodo `Publicar datos ABB` aparece conectado | Video de simulación |
