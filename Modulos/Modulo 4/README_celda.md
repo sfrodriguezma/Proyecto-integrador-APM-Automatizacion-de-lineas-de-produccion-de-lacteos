@@ -28,8 +28,5 @@ Es la celda de paletizado de la línea de quesos. Antes el paletizado se hacía 
 ## Carpetas
 
 ```
-Archivos_RobotStudio/   estación (Pack & Go)
-RAPID/                  código del controlador
-Comunicaciones/         flujo de Node-RED (JSON)
-Evidencias/             capturas, videos y registros
+Evidencias/             capturas y registros, estación (Pack & Go), flujo de Node-RED (JSON)
 ```
